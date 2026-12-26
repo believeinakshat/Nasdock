@@ -4,7 +4,7 @@
   color-scheme: light;
   --page: #edfaf9; --ink: #0f2e33; --muted: #37545a; --edge: #12353a26; --solid: #ffffff;
   --missed: #ff9f1c; --band: #2ec4b633; --grid: #12353a1f; --pressed: #ffffffb3;
-  --action: #ff9f1c; --action-hover: #ffbf69; --on-action: #12353a; --note: #ffbf69; --on-note: #12353a;
+  --action: #ff9f1c; --on-action: #12353a; --note: #ffbf69; --on-note: #12353a;
   --rise: #0f6530; --fall: #a92329; --on-way: #ffffff;
   --glass: #ffffff66; --field: #ffffff80; --rim: #ffffff; --rim-low: #ffffff40; --shade: #12353a24; --light: #ffffffb3;
   --control: #ffffff59; --control-in: #a9d6d359; --chosen: #0a5a54;
@@ -26,11 +26,6 @@
   :root { --glass: #ffffffa6; --field: #ffffffbf; }
   :root[data-theme='dark'] { --glass: #143036a6; --field: #0b1c20a6; }
 }
-/* Soft shapes behind the glass, so there is something to see through it. They stay still while the page scrolls. */
-body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background:
-  radial-gradient(circle at 86% 12%, var(--glow-a) 0 11vmax, transparent 27vmax),
-  radial-gradient(circle at 6% 58%, var(--glow-b) 0 8vmax, transparent 24vmax),
-  radial-gradient(circle at 70% 96%, var(--glow-c) 0 12vmax, transparent 32vmax); }
 * { box-sizing: border-box; }
 /* Soft colours behind the glass. They stay still while the page scrolls. */
 body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background:
