@@ -18,6 +18,7 @@ from nasdock.export import export
 from nasdock.model import HORIZON, load_model
 
 HOME_MARK = "<!-- home -->"
+PORTFOLIO = 'href="https://believeinakshat.vercel.app/"'  # on the logo
 REAL, INVENTED = "Pick one of 100 well-known US stocks and see", "Pick a made-up company and see"
 SEED, FIRST, LAST = 7, "2023-06-01", "2026-12-24"
 # Each invented company and the size of its normal daily move.
@@ -70,7 +71,8 @@ def main() -> None:
     count = export(folder, sample())
     page = folder / "index.html"
     text = page.read_text(encoding="utf-8")
-    for old, new in ((HOME_MARK, f'<p class="home"><a href="{html.escape(args.home)}">Back to portfolio</a></p>'), (REAL, INVENTED)):
+    for old, new in ((HOME_MARK, f'<p class="home"><a href="{html.escape(args.home)}">Back to portfolio</a></p>'),
+                     (PORTFOLIO, f'href="{html.escape(args.home)}"'), (REAL, INVENTED)):
         if old not in text:
             raise ValueError(f"index.html no longer contains: {old}")
         text = text.replace(old, new, 1)
