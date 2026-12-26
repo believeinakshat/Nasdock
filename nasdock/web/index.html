@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nasdock: how far could a stock move in three days?</title>
+  <meta name="description" content="Pick one of 100 well-known US stocks and see how far its price will probably move in the next three trading days. Free and educational, not investment advice.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('nasdock-theme'); } catch (e) { /* storage blocked */ }
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="glass">
+    <span class="brand"><img src="icon.svg" alt="" width="36" height="36">Nasdock</span>
+    <button id="theme" class="soft icon" type="button" aria-label="Switch to dark mode">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.800v2M12 19.200v2M2.800 12h2M19.200 12h2M5.500 5.500l1.400 1.400M17.100 17.100l1.400 1.400M18.500 5.500l-1.400 1.400M6.900 17.100l-1.400 1.400"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.200A8.200 8.200 0 0 1 9.800 4a8.200 8.200 0 1 0 10.200 10.200Z"/></svg>
+    </button>
+  </header>
+  <p id="message" role="status">Loading…</p>
+  <main id="main" hidden>
+    <section class="intro">
+      <h1>How far could a stock move in three days?</h1>
+      <p class="lead">Pick a stock and see how far it might move. Which way? Nobody really knows that, and neither does Nasdock.</p>
+      <div class="ask">
+        <div class="field find">
+          <label for="search">Stock</label>
+          <input id="search" type="text" role="combobox" aria-expanded="false" aria-controls="matches" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Company name or symbol">
+          <ul id="matches" role="listbox" aria-label="Matching stocks" hidden></ul>
+        </div>
+        <div class="field">
+          <label for="amount">Amount ($)</label>
+          <input id="amount" type="text" inputmode="decimal" autocomplete="off" value="1,000" aria-describedby="amount-problem">
+        </div>
+      </div>
+      <p id="amount-problem" class="problem" role="alert"></p>
+      <div id="popular" class="chips" role="group" aria-label="Popular stocks"></div>
+    </section>
+
+    <section class="card answer" aria-labelledby="stock-name">
+      <div>
+        <h2 id="stock-name"></h2>
+        <p id="by" class="note"></p>
+        <p id="ends" class="ends"></p>
+        <p id="level" class="level jumpy"></p>
+      </div>
+      <div class="plain">
+        <p id="worth" class="worth" aria-live="polite"></p>
+        <section aria-labelledby="likely-title">
+          <h3 id="likely-title">What's more likely?</h3>
+          <div id="way-odds"></div>
+          <p id="way-text" class="note"></p>
+        </section>
+      </div>
+      <details class="wide"><summary>More about this range</summary>
+        <ul class="limits"><li id="reliable"></li><li id="typical"></li><li id="compared"></li></ul>
+      </details>
+      <div id="live">
+        <button id="live-open" class="soft" type="button">Show the price chart</button>
+        <span class="note">From TradingView. Prices may run a little behind.</span>
+        <div id="live-chart" hidden></div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="record-title">
+      <div class="top">
+        <h2 id="record-title"></h2>
+        <div id="ranges" class="chips" role="group" aria-label="Time shown"></div>
+      </div>
+      <p id="record-text"></p>
+      <ul class="legend"><li class="rise">▲ Went up</li><li class="fall">▼ Went down</li><li><span class="key band"></span>Likely range that day</li><li><span class="key missed"></span>Ended outside the range</li></ul>
+      <div id="chart" class="chart" tabindex="0" role="group" aria-describedby="chart-help"></div>
+      <p id="chart-help" class="note">Each bar shows how far the price moved in the three trading days after that date. Tap or point at one to read it. Arrow keys work too.</p>
+      <details><summary>Show every check as a table</summary><div class="scroll"><table id="days"></table></div></details>
+    </section>
+
+    <section class="card" aria-labelledby="results-title">
+      <h2 id="results-title">Can I trust it?</h2>
+      <p id="results-text"></p>
+      <dl id="facts" class="figures"></dl>
+      <h3>What it can't do</h3>
+      <ul class="limits">
+        <li>It can't tell up from down. The green and red numbers are just the two ends of the range.</li>
+        <li>It doesn't read the news. A results day or a surprise headline can send a price straight past the range.</li>
+        <li>It misses about 2 times in 10, sometimes by a lot.</li>
+        <li>It doesn't know you or your money, so please don't buy or sell because of it.</li>
+      </ul>
+      <p><a href="https://github.com/believeinakshat/Nasdock">How it works, and how I tested it</a></p>
+    </section>
+
+    <section class="card game" aria-labelledby="game-title">
+      <div>
+        <h2 id="game-title">Can you beat Nasdock?</h2>
+        <p id="game-text">Here's how a mystery stock has been moving, three days at a time. What did it do next? Up or down means by more than 2%. Nasdock always goes with the most likely one, so to beat it you'll have to disagree.</p>
+        <p id="game-result" class="result" role="status"></p>
+        <div class="buttons">
+          <button id="up" class="main go-up" type="button"><span aria-hidden="true">▲</span> Up</button>
+          <button id="close" class="main go-close" type="button"><span aria-hidden="true">●</span> Stays close</button>
+          <button id="down" class="main go-down" type="button"><span aria-hidden="true">▼</span> Down</button>
+          <button id="again" class="main" type="button" hidden>Next round</button>
+        </div>
+        <dl class="scores">
+          <div><dt>You</dt><dd id="you">0</dd></div>
+          <div><dt>Nasdock</dt><dd id="them">0</dd></div>
+          <div><dt>Round</dt><dd id="round">1 of 10</dd></div>
+        </dl>
+      </div>
+      <div>
+        <div id="game-chart" class="chart small"></div>
+        <section id="game-odds" aria-labelledby="game-likely">
+          <h3 id="game-likely">What's more likely?</h3>
+          <div id="game-way"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer>Made by Akshat Sharma as a learning project. It's not investment advice. These are estimates, and they can be wrong.</footer>
+  <script src="glass.js"></script>
+  <script src="chart.js"></script>
+  <script src="record.js"></script>
+  <script src="odds.js"></script>
+  <script src="game.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

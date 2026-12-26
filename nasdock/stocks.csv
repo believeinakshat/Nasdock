@@ -1,0 +1,101 @@
+symbol,name,exchange
+AAPL,Apple,NASDAQ
+MSFT,Microsoft,NASDAQ
+GOOGL,Alphabet (Google),NASDAQ
+AMZN,Amazon,NASDAQ
+NVDA,Nvidia,NASDAQ
+META,Meta (Facebook),NASDAQ
+TSLA,Tesla,NASDAQ
+NFLX,Netflix,NASDAQ
+AMD,AMD,NASDAQ
+INTC,Intel,NASDAQ
+AVGO,Broadcom,NASDAQ
+QCOM,Qualcomm,NASDAQ
+TXN,Texas Instruments,NASDAQ
+MU,Micron,NASDAQ
+AMAT,Applied Materials,NASDAQ
+CSCO,Cisco,NASDAQ
+ADBE,Adobe,NASDAQ
+INTU,Intuit,NASDAQ
+PYPL,PayPal,NASDAQ
+BKNG,Booking Holdings,NASDAQ
+ABNB,Airbnb,NASDAQ
+SBUX,Starbucks,NASDAQ
+COST,Costco,NASDAQ
+PEP,PepsiCo,NASDAQ
+MDLZ,Mondelez,NASDAQ
+AMGN,Amgen,NASDAQ
+GILD,Gilead,NASDAQ
+MRNA,Moderna,NASDAQ
+CMCSA,Comcast,NASDAQ
+TMUS,T-Mobile US,NASDAQ
+MAR,Marriott,NASDAQ
+CRWD,CrowdStrike,NASDAQ
+COIN,Coinbase,NASDAQ
+ORCL,Oracle,NYSE
+CRM,Salesforce,NYSE
+IBM,IBM,NYSE
+ACN,Accenture,NYSE
+NOW,ServiceNow,NYSE
+UBER,Uber,NYSE
+SHOP,Shopify,NASDAQ
+SPOT,Spotify,NYSE
+SNOW,Snowflake,NYSE
+JPM,JPMorgan Chase,NYSE
+BAC,Bank of America,NYSE
+WFC,Wells Fargo,NYSE
+C,Citigroup,NYSE
+GS,Goldman Sachs,NYSE
+MS,Morgan Stanley,NYSE
+AXP,American Express,NYSE
+V,Visa,NYSE
+MA,Mastercard,NYSE
+BLK,BlackRock,NYSE
+SCHW,Charles Schwab,NYSE
+BRK-B,Berkshire Hathaway,NYSE
+JNJ,Johnson & Johnson,NYSE
+UNH,UnitedHealth,NYSE
+LLY,Eli Lilly,NYSE
+PFE,Pfizer,NYSE
+MRK,Merck,NYSE
+ABBV,AbbVie,NYSE
+ABT,Abbott,NYSE
+TMO,Thermo Fisher,NYSE
+BMY,Bristol Myers Squibb,NYSE
+MDT,Medtronic,NYSE
+CVS,CVS Health,NYSE
+WMT,Walmart,NASDAQ
+HD,Home Depot,NYSE
+LOW,Lowe's,NYSE
+TGT,Target,NYSE
+NKE,Nike,NYSE
+MCD,McDonald's,NYSE
+KO,Coca-Cola,NYSE
+PG,Procter & Gamble,NYSE
+PM,Philip Morris,NYSE
+CL,Colgate-Palmolive,NYSE
+DIS,Disney,NYSE
+T,AT&T,NYSE
+VZ,Verizon,NYSE
+XOM,ExxonMobil,NYSE
+CVX,Chevron,NYSE
+COP,ConocoPhillips,NYSE
+BA,Boeing,NYSE
+CAT,Caterpillar,NYSE
+GE,GE Aerospace,NYSE
+HON,Honeywell,NASDAQ
+LMT,Lockheed Martin,NYSE
+RTX,RTX,NYSE
+UPS,UPS,NYSE
+FDX,FedEx,NYSE
+UNP,Union Pacific,NYSE
+DE,Deere,NYSE
+MMM,3M,NYSE
+F,Ford,NYSE
+GM,General Motors,NYSE
+DAL,Delta Air Lines,NYSE
+UAL,United Airlines,NASDAQ
+NEE,NextEra Energy,NYSE
+DUK,Duke Energy,NYSE
+SPY,S&P 500 fund (SPDR),AMEX
+QQQ,Nasdaq 100 fund (Invesco),NASDAQ
