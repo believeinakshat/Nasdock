@@ -190,7 +190,7 @@ input[aria-invalid='true'] { border-color: var(--fall); }
   .buttons { flex-wrap: nowrap; gap: 8px; } .buttons .go-up, .buttons .go-close, .buttons .go-down { font-size: .9375rem; padding-inline: 6px; }
 }
 /* The game on its own, for a small frame on another page. See nasdock/sample.py. */
-.in-card :is(header, footer, #message, .intro, main > .card:not(.game), #game-likely) { display: none; }
+.in-card :is(header, footer, .home, #message, .intro, main > .card:not(.game), #game-likely) { display: none; }
 .in-card main { width: 100%; min-height: 100vh; }
 .in-card .game { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 22px 24px; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .in-card .game::after { display: none; }
@@ -206,3 +206,6 @@ input[aria-invalid='true'] { border-color: var(--fall); }
   .in-card .odds { font-size: .875rem; } .in-card .odds em { font-size: .75rem; padding: 1px 8px; margin-left: 2px; }
   .in-card #game-result { min-height: 8em; font-size: .875rem; } .in-card .scores { margin-top: 12px; }
 }
+/* The notice and the way back, on the copy with invented companies */
+#message.sample { padding: 12px 20px; border-radius: 18px; background: var(--band); border: 1px solid #2ec4b6; font-weight: 500; margin-bottom: 26px; max-width: none; }
+.home { width: min(1160px, 100% - 40px); max-width: none; margin: -8px auto 10px; } .home a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }

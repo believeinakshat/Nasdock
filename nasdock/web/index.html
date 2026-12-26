@@ -9,7 +9,9 @@
   <script>
     (function () {
       var t = null;
-      try { t = localStorage.getItem('nasdock-theme'); } catch (e) { /* storage blocked */ }
+      // On the portfolio, 'theme' is the choice made there. index.html?card shows the game alone, for a small frame.
+      try { t = localStorage.getItem('nasdock-theme') || localStorage.getItem('theme'); } catch (e) { /* storage blocked */ }
+      if (new URLSearchParams(location.search).has('card')) document.documentElement.classList.add('in-card');
       if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       document.documentElement.dataset.theme = t;
     })();
@@ -27,6 +29,7 @@
       <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.200A8.200 8.200 0 0 1 9.800 4a8.200 8.200 0 1 0 10.200 10.200Z"/></svg>
     </button>
   </header>
+  <!-- home -->
   <p id="message" role="status">Loading…</p>
   <main id="main" hidden>
     <section class="intro">
