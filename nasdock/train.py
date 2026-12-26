@@ -5,8 +5,6 @@ The final test dates, from 2025 on, are never used here. See nasdock.evaluate.
 import json
 from pathlib import Path
 
-import numpy as np
-
 from nasdock.model import CHOOSE_END, HORIZON, MODEL_PATH, SHARE, TRAIN_END, WINDOW, all_examples, average_multiple, \
     predict, range_loss, size, split
 from nasdock.prices import TRAINED, load
