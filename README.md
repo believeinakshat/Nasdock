@@ -1,3 +1,5 @@
+<img src="docs/believe-in-akshat.svg" alt="Believe in Akshat" width="96">
+
 # Nasdock
 
 **How far could a stock move in the next three trading days?** Pick one of 100 well-known US stocks and Nasdock shows how much its price will probably change, using a small neural network tested on dates and companies it had never seen.
