@@ -68,13 +68,13 @@
       const li = element('li');
       li.id = `match-${i}`;
       li.setAttribute('role', 'option');
-      li.append(element('span', data.stocks[s].name), element('small', s));
+      li.append(element('span', data.stocks[s].name), element('small', data.sample ? '' : s));
       li.onpointerdown = (e) => e.preventDefault();
       li.onclick = () => choose(s);
       return li;
     }));
     if (!matches.length) {
-      const none = element('li', `No "${text.trim()}" here yet. Nasdock covers ${Object.keys(data.stocks).length} big US stocks.`, 'none');
+      const none = element('li', data.sample ? `No "${text.trim()}" here. This sample has ${Object.keys(data.stocks).length} made-up companies.` : `No "${text.trim()}" here yet. Nasdock covers ${Object.keys(data.stocks).length} big US stocks.`, 'none');
       none.setAttribute('role', 'option');
       none.setAttribute('aria-disabled', 'true');
       $('matches').append(none);
@@ -111,14 +111,14 @@
     $('amount').setAttribute('aria-invalid', !ok);
     $('amount-problem').textContent = ok ? '' : 'Type an amount above zero, like 1,000.';
     const money = (v) => v.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: value < 100 ? 2 : 0, minimumFractionDigits: value < 100 ? 2 : 0 });
-    $('worth').textContent = ok ? `By ${date(data.next.at(-1), { weekday: 'short', day: 'numeric', month: 'short' })}, ${money(value)} in ${stock.name} would probably be worth between ${money(value * (1 + stock.down / 100))} and ${money(value * (1 + stock.up / 100))}.` : '';
+    $('worth').textContent = ok ? `${data.sample ? 'In three trading days' : `By ${date(data.next.at(-1), { weekday: 'short', day: 'numeric', month: 'short' })}`}, ${money(value)} in ${stock.name} would probably be worth between ${money(value * (1 + stock.down / 100))} and ${money(value * (1 + stock.up / 100))}.` : '';
   }
 
   function showAnswer() {
     const stock = data.stocks[symbol], { up, down, typical, usual, inside, level, source, odds } = stock;
-    $('stock-name').textContent = `${stock.name} (${symbol})`;
+    $('stock-name').textContent = data.sample ? stock.name : `${stock.name} (${symbol})`;
     const short = { weekday: 'short', day: 'numeric', month: 'short' };
-    $('by').textContent = `Likely range by the close on ${date(data.next.at(-1), short)}, counted from ${date(data.checked.at(-1), short)}`;
+    $('by').textContent = data.sample ? 'Likely range over the next three trading days' : `Likely range by the close on ${date(data.next.at(-1), short)}, counted from ${date(data.checked.at(-1), short)}`;
     $('ends').replaceChildren(element('span', `▲ ${signed(up)}`, 'rise'), element('span', `▼ ${signed(down)}`, 'fall'));
     $('level').textContent = `Jumpier than usual for ${stock.name}`;
     $('level').hidden = level !== 'jumpy';
@@ -198,7 +198,7 @@
     $('search').value = data.stocks[symbol].name;
     history.replaceState(null, '', `#${symbol}`);
     remember('stock', symbol);
-    chips($('popular'), POPULAR.filter((s) => data.stocks[s]).map((s) => [data.stocks[s].name.replace(/ fund.*/, ''), s]), (s) => s === symbol, choose);
+    chips($('popular'), (data.sample ? Object.keys(data.stocks).filter((_, i) => i % 2 === 0) : POPULAR.filter((s) => data.stocks[s])).map((s) => [data.stocks[s].name.replace(/ fund.*/, ''), s]), (s) => s === symbol, choose);
     closeLive();
     showAnswer();
     showRecord();
@@ -210,7 +210,7 @@
 
   function showResults() {
     const { page, new: fresh, outcomes, from, to } = data.results, count = (n) => n.toLocaleString('en-US');
-    $('results-text').textContent = `I tried it on ${count(page.checks)} past checks, from ${date(from)} to ${date(to)}. It never trained on those dates, and it had never seen most of these companies. I was hoping the price would end inside the range 8 times out of 10. It came close.`;
+    $('results-text').textContent = `${data.sample ? "These results come from 100 real US stocks, not the made-up ones on this page. " : ''}I tried it on ${count(page.checks)} past checks, from ${date(from)} to ${date(to)}. It never trained on those dates, and it had never seen most of these companies. I was hoping the price would end inside the range 8 times out of 10. It came close.`;
     $('facts').replaceChildren(...[
       ['Ended inside the range', `${Math.round(page.inside * 100)} in 100`],
       ['Most likely pick was right', `${Math.round(outcomes.test.right * 100)} in 100`],
@@ -225,18 +225,28 @@
     $('theme').title = label;
   }
 
-  /* The game alone, with invented companies, for a small frame on another page. See nasdock/sample.py.
-     It follows the theme of the page around it. */
+  /* The game alone, for a small frame on another page. It follows the theme of the page around it. */
   function showCard() {
     $('message').hidden = true;
     $('main').hidden = false;
-    $('game-text').textContent = "Here's how a made-up stock has been moving, three days at a time. Up or down means by more than 2%.";
+    if (data.sample) $('game-text').textContent = "Here's how a made-up stock has been moving, three days at a time. Up or down means by more than 2%.";
     try {
       const around = parent.document.documentElement, follow = () => setTheme(around.dataset.theme === 'dark' ? 'dark' : 'light');
       if (parent !== window) { follow(); new MutationObserver(follow).observe(around, { attributes: true, attributeFilter: ['data-theme'] }); }
     } catch { /* the page around it is on another site, so the visitor's own setting stays */ }
     NasdockGame.begin(data);
     new ResizeObserver(() => NasdockGame.redraw()).observe($('game-chart'));
+  }
+
+  /* The whole page with invented companies. See nasdock/sample.py. There is no real price chart to show for those. */
+  function showSample() {
+    $('message').textContent = `Sample data: these ${Object.keys(data.stocks).length} companies are made up and their prices are simulated. The ranges and chances come from the real model.`;
+    $('message').className = 'sample';
+    $('message').hidden = false;
+    $('live').hidden = true;
+    $('search').placeholder = 'Company name';
+    $('popular').setAttribute('aria-label', 'Example companies');
+    $('game-text').textContent = $('game-text').textContent.replace('mystery', 'made-up');
   }
 
   async function load() {
@@ -255,12 +265,13 @@
       $('message').textContent = "Nasdock couldn't load its data. Check your connection, then reload the page.";
       return;
     }
-    if (data.sample) return showCard();
+    if (document.documentElement.classList.contains('in-card')) return showCard();
     // The three days may already have started or passed if the data has not been updated for a while.
-    const old = new Date(`${data.next[1]}T12:00`) < new Date();
+    const old = !data.sample && new Date(`${data.next[1]}T12:00`) < new Date();
     $('message').textContent = old || !data.updated ? `Heads up: these ranges haven't been updated since the close on ${date(data.checked.at(-1))}.` : '';
     $('message').hidden = !$('message').textContent;
     $('main').hidden = false;
+    if (data.sample) showSample();
     setUpSearch();
     $('amount').oninput = () => { showWorth(); if (amount() !== null) remember('amount', $('amount').value); };
     $('amount').onblur = () => { const value = amount(); if (value !== null) { $('amount').value = value.toLocaleString('en-US'); } };
