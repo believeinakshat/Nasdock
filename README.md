@@ -89,6 +89,7 @@ The final dates for the first eight stocks had been used before, to score an ear
 | `nasdock/sample.py` | A copy of the page with invented companies and simulated prices, for the portfolio |
 | `models/`, `reports/` | The trained network and its scores |
 | `research/` | The original notebook, unchanged |
+| `docs/` | The logo |
 | `tests/` | Quick tests |
 
 ## Limits
