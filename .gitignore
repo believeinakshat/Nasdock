@@ -1,0 +1,8 @@
+# Prices belong to their provider, so they are downloaded and never committed
+data/
+
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+site/
