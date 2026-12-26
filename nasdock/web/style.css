@@ -1,0 +1,208 @@
+/* Palette: #FF9F1C, #FFBF69, #FFFFFF, #CBF3F0, #2EC4B6. Text and the price line use a dark ink so they stay readable.
+   Green and red mean up and down only, and always come with an arrow. */
+:root {
+  color-scheme: light;
+  --page: #edfaf9; --ink: #0f2e33; --muted: #37545a; --edge: #12353a26; --solid: #ffffff;
+  --missed: #ff9f1c; --band: #2ec4b633; --grid: #12353a1f; --pressed: #ffffffb3;
+  --action: #ff9f1c; --action-hover: #ffbf69; --on-action: #12353a; --note: #ffbf69; --on-note: #12353a;
+  --rise: #0f6530; --fall: #a92329; --on-way: #ffffff;
+  --glass: #ffffff66; --field: #ffffff80; --rim: #ffffff; --rim-low: #ffffff40; --shade: #12353a24; --light: #ffffffb3;
+  --control: #ffffff59; --control-in: #a9d6d359; --chosen: #0a5a54;
+  --up-shade: #12353a2e; --in-light: #ffffff; --in-dark: #5f8c90b3;
+  --glow-a: #2ec4b699; --glow-b: #ffbf6999; --glow-c: #7fdcd4;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #0b1c20; --ink: #f1fbfa; --muted: #b9d3d3; --edge: #cbf3f033; --solid: #163237;
+  --missed: #ffbf69; --band: #2ec4b63d; --grid: #cbf3f024; --pressed: #cbf3f02e;
+  --rise: #6fdc97; --fall: #ff9a9a; --on-way: #0e2226;
+  --glass: #12323866; --field: #0b1c2066; --rim: #cbf3f0b3; --rim-low: #cbf3f01f; --shade: #00000066; --light: #cbf3f040;
+  --control: #cbf3f01f; --control-in: #04141766; --chosen: #8fe6dc;
+  --up-shade: #00000073; --in-light: #cbf3f026; --in-dark: #000000a6;
+  --glow-a: #2ec4b66b; --glow-b: #ff9f1c3d; --glow-c: #1f8f8566;
+}
+/* Some people turn transparency effects off on their device. They still get glass, but a much denser one. */
+@media (prefers-reduced-transparency: reduce) {
+  :root { --glass: #ffffffa6; --field: #ffffffbf; }
+  :root[data-theme='dark'] { --glass: #143036a6; --field: #0b1c20a6; }
+}
+/* Soft shapes behind the glass, so there is something to see through it. They stay still while the page scrolls. */
+body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background:
+  radial-gradient(circle at 86% 12%, var(--glow-a) 0 11vmax, transparent 27vmax),
+  radial-gradient(circle at 6% 58%, var(--glow-b) 0 8vmax, transparent 24vmax),
+  radial-gradient(circle at 70% 96%, var(--glow-c) 0 12vmax, transparent 32vmax); }
+* { box-sizing: border-box; }
+/* Soft colours behind the glass. They stay still while the page scrolls. */
+body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background:
+  radial-gradient(42vmax 42vmax at 88% 4%, var(--glow-a), transparent 70%),
+  radial-gradient(36vmax 36vmax at 4% 48%, var(--glow-b), transparent 70%),
+  radial-gradient(46vmax 46vmax at 78% 96%, var(--glow-c), transparent 70%); }
+[hidden] { display: none !important; }
+html { background: var(--page); }
+body { margin: 0; color: var(--ink); font: 400 1rem/1.6 Manrope, system-ui, sans-serif; }
+main, footer, #message { width: min(1160px, 100% - 40px); margin-inline: auto; }
+/* The top bar floats, and bends what scrolls under it. See glass.js. */
+header { position: sticky; top: 12px; z-index: 10; display: flex; justify-content: space-between; align-items: center; width: min(1200px, 100% - 24px); margin: 12px auto 26px; padding: 8px 8px 8px 20px; border-radius: 999px; }
+html { scroll-padding-top: 92px; }
+.glass, .card { position: relative; background: var(--glass); -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5); box-shadow: 0 12px 36px var(--shade), inset 0 0 22px var(--rim-low); }
+header.glass { position: sticky; background: color-mix(in srgb, var(--glass) 75%, transparent); }
+/* Light on the edge: strongest at two opposite corners, plus a bright spot that follows the pointer. */
+.glass::after, .card::after { content: ''; position: absolute; inset: 0; padding: 1.5px; border-radius: inherit; pointer-events: none; background:
+  radial-gradient(220px circle at var(--x, -300px) var(--y, -300px), var(--rim), transparent), linear-gradient(135deg, var(--rim), var(--rim-low) 28% 72%, var(--rim));
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+footer { padding: 36px 0; color: var(--muted); font-size: .875rem; }
+h1, h2 { line-height: 1.2; letter-spacing: -.02em; margin: 0; font-weight: 600; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 5vw, 3.200rem); max-width: 17em; }
+h2 { font-size: 1.300rem; }
+p { margin: 0; max-width: 68ch; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.200rem; }
+.lead { font-size: 1.125rem; margin-top: 16px; color: var(--muted); }
+#chart-help { margin-top: 12px; }
+.note, .legend { font-size: .875rem; color: var(--muted); }
+.card { border-radius: 32px; padding: 28px; min-width: 0; }
+dl { margin: 0; } dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; } dt { color: var(--muted); font-size: .875rem; }
+.figures { display: flex; flex-wrap: wrap; gap: 20px 48px; margin-top: 28px; }
+.figures dd { font-size: 1.900rem; line-height: 1.3; }
+/* Buttons are liquid glass, and press like BookMAG's: they float until you press or choose them, then sink in. */
+button { position: relative; font: 600 1.0625rem/22px Manrope, system-ui, sans-serif; color: var(--ink); border: 0; cursor: pointer; border-radius: 999px; min-height: 56px; padding: 8px 22px; transition: filter .16s ease; }
+@media (prefers-reduced-motion: reduce) { button { transition: none; } }
+button:focus-visible, .chart:focus-visible, summary:focus-visible { outline: 3px solid #2ec4b6; outline-offset: 3px; }
+.soft, .chips button { background: var(--control); -webkit-backdrop-filter: blur(10px) saturate(1.6); backdrop-filter: blur(10px) saturate(1.6); box-shadow: 0 6px 16px var(--up-shade), inset 0 0 12px var(--rim-low), inset 0 8px 12px -8px var(--light); }
+.soft:active, .chips button:active, .chips button[aria-pressed='true'] { background: var(--control-in); box-shadow: inset -4px -4px 8px var(--in-light), inset 4px 4px 8px var(--in-dark); }
+/* The bright rim, with a spot of light that follows the pointer. It goes away while the button is pushed in. */
+button::after { content: ''; position: absolute; inset: 0; padding: 1.5px; border-radius: inherit; pointer-events: none; background:
+  radial-gradient(90px circle at var(--x, -200px) var(--y, -200px), var(--rim), transparent), linear-gradient(135deg, var(--rim), var(--rim-low) 30% 70%, var(--rim));
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+button:active::after, button[aria-pressed='true']::after { opacity: 0; }
+/* Coloured glass: clear enough to see through, strong enough to read the label. */
+.main { --tint: var(--action); --sunk-light: #ffe0b3cc; --sunk-dark: #7a3f0099; background: linear-gradient(#ffffff40, transparent 55%), color-mix(in srgb, var(--tint) 80%, transparent); color: var(--on-action); min-width: 112px; -webkit-backdrop-filter: blur(10px) saturate(1.6); backdrop-filter: blur(10px) saturate(1.6); box-shadow: 0 6px 16px var(--up-shade), inset 0 0 14px #ffffff40; }
+.main.go-up { --tint: var(--rise); --sunk-light: #7fe0a399; --sunk-dark: #00260f99; color: var(--on-way); }
+.main.go-down { --tint: var(--fall); --sunk-light: #ffb0b099; --sunk-dark: #3f000099; color: var(--on-way); }
+.main.go-close { --tint: #2ec4b6; --sunk-light: #c2fff8b3; --sunk-dark: #00403a99; color: #0e2226; }
+:root:not([data-theme='dark']) :is(.go-up, .go-down) { background: linear-gradient(#ffffff1f, transparent 55%), color-mix(in srgb, var(--tint) 86%, transparent); box-shadow: 0 6px 16px var(--up-shade), inset 0 0 14px #ffffff26; }
+.main:hover { filter: brightness(1.05); }
+:root .main.main:active { filter: brightness(.95); box-shadow: inset -3px -3px 7px var(--sunk-light), inset 4px 4px 8px var(--sunk-dark); }
+.main:disabled { cursor: default; }
+.chips { display: flex; flex-wrap: wrap; gap: 14px; }
+.chips button { min-height: 44px; padding: 0 15px; font-size: .875rem; line-height: 20px; }
+.chips button:active, .chips button[aria-pressed='true'] { box-shadow: inset -3px -3px 7px var(--in-light), inset 3px 3px 7px var(--in-dark); }
+.chips button[aria-pressed='true'] { color: var(--chosen); outline: 1.5px solid #2ec4b6; outline-offset: -1.5px; }
+.chips button[aria-pressed='true']:focus-visible { outline: 3px solid #2ec4b6; outline-offset: 3px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 10px 0; padding: 0; list-style: none; }
+.legend li { display: flex; align-items: center; gap: 8px; }
+.key { flex: none; width: 20px; height: 3px; border-radius: 2px; }
+.key.missed { width: 10px; height: 10px; border-radius: 50%; background: var(--missed); } .key.band { height: 12px; background: var(--band); }
+.chart { position: relative; height: 340px; border-radius: 12px; touch-action: pan-y; }
+.chart.small { height: 260px; }
+.chart svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.chart text { fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.grid { stroke: var(--grid); } .cross { stroke: var(--muted); }
+.area { fill: var(--band); }
+.rise { color: var(--rise); } .fall { color: var(--fall); }
+.tip { position: absolute; top: 0; pointer-events: none; background: var(--solid); border: 1px solid var(--edge); border-radius: 12px; padding: 10px 12px; font-size: .8125rem; line-height: 1.5; box-shadow: 0 6px 20px #00000026; white-space: nowrap; }
+.tip b { font-variant-numeric: tabular-nums; }
+.level { justify-self: start; background: var(--pressed); color: var(--ink); border-radius: 999px; padding: 5px 14px; font-size: .875rem; font-weight: 600; }
+.game { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.200fr); gap: 32px; align-items: start; }
+#game-text { margin-top: 10px; } .result { min-height: 3.200em; margin-top: 12px; font-weight: 600; }
+.buttons { display: flex; gap: 12px; margin-top: 14px; }
+.scores { display: flex; gap: 32px; margin-top: 22px; } .scores dd { font-size: 1.300rem; }
+details { margin-top: 12px; } summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
+.scroll { overflow: auto; max-height: 420px; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 9px 12px; border-bottom: 1px solid var(--edge); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; padding-left: 0; }
+th { font-size: .8125rem; color: var(--muted); font-weight: 600; position: sticky; top: 0; background: var(--solid); }
+@media (max-width: 860px) {
+  .answer, .game { grid-template-columns: minmax(0, 1fr); }
+  .card { padding: 20px; }
+  .chart { height: 280px; }
+  #game-chart { height: 200px; }
+}
+h3 { font-size: 1.05rem; font-weight: 600; margin: 32px 0 8px; }
+.level.jumpy { background: var(--note); color: var(--on-note); }
+.ends { display: grid; gap: 2px; font-size: 1.700rem; font-weight: 600; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.ends small { font-size: 1rem; }
+.edge { fill: none; stroke: #2ec4b6; stroke-width: 1.5; }
+.bar.rise { fill: var(--rise); } .bar.fall { fill: var(--fall); }
+.zero { stroke: var(--muted); }
+/* The place on the game's chart for the move being guessed */
+.next { fill: var(--band); stroke: #2ec4b6; stroke-width: 1.5; }
+.chart .question { fill: var(--ink); font-size: 26px; font-weight: 700; } .chart .answer-size { fill: var(--ink); font-size: 14px; font-weight: 700; }
+.dot { fill: var(--missed); stroke: var(--solid); stroke-width: 1.5; }
+.rise { color: var(--rise); } .fall { color: var(--fall); }
+a { color: inherit; text-underline-offset: 3px; }
+.ask { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 16px; max-width: 720px; margin-top: 28px; }
+.field { position: relative; } .field label { display: block; font-weight: 600; margin-bottom: 6px; }
+input { width: 100%; min-height: 54px; padding: 10px 16px; font: 500 1.125rem Manrope, system-ui, sans-serif; color: var(--ink); background: var(--field); border: 1.5px solid #2ec4b6; border-radius: 18px; box-shadow: inset 0 2px 6px var(--shade); }
+input:focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
+input[aria-invalid='true'] { border-color: var(--fall); }
+.problem { color: var(--fall); min-height: 1.600em; margin: 6px 0; font-size: .9375rem; }
+#matches { position: absolute; z-index: 5; inset: 100% 0 auto; margin: 6px 0 0; padding: 6px; list-style: none; background: var(--solid); border: 1px solid var(--edge); border-radius: 14px; box-shadow: 0 12px 32px #00000033; max-height: 320px; overflow: auto; }
+#matches li { display: flex; justify-content: space-between; gap: 12px; padding: 11px 12px; border-radius: 10px; cursor: pointer; }
+#matches li[aria-selected='true'], #matches li:hover { background: var(--pressed); }
+#matches li.none { cursor: default; background: none; color: var(--muted); }
+#matches small { color: var(--muted); font-size: .875rem; }
+.answer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.300fr); gap: 24px 40px; }
+.answer .ends { font-size: clamp(2.300rem, 6vw, 3.200rem); line-height: 1.2; margin: 10px 0 16px; }
+.plain { display: grid; gap: 10px; align-content: start; } .worth { font-size: 1.300rem; font-weight: 600; line-height: 1.4; }
+#live { grid-column: 1 / -1; } #live .soft { margin-right: 10px; } #live-chart { height: 420px; margin-top: 16px; }
+.tradingview-widget-copyright { font-size: .8125rem; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+.limits { padding-left: 1.200em; margin: 0 0 18px; max-width: 68ch; }
+#results-text { margin-top: 10px; }
+@media (max-width: 860px) { .answer { grid-template-columns: minmax(0, 1fr); } }
+.wide { grid-column: 1 / -1; margin: 0; } .plain h3 { margin: 14px 0 10px; }
+.answer { align-items: start; }
+.split-bar { display: flex; gap: 2px; height: 18px; border-radius: 9px; overflow: hidden; } .split-bar span { flex-basis: 0; }
+.rose { background: var(--rise); } .fell { background: var(--fall); }
+.small-move { background: #2ec4b6; }
+.odds { list-style: none; margin: 10px 0; padding: 0; }
+.odds li { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 6px 0; }
+.odds .key.rose { background: var(--rise); } .odds .key.fell { background: var(--fall); }
+.odds .key { width: 12px; height: 12px; border-radius: 4px; } .odds b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.top-odds { font-weight: 600; }
+.odds em.happened { background: var(--action); color: var(--on-action); font-weight: 600; }
+.odds em { font-style: normal; font-size: .8125rem; background: #2ec4b640; border-radius: 999px; padding: 2px 10px; margin-left: 4px; white-space: nowrap; }
+@media (max-width: 860px) { .buttons { flex-wrap: wrap; } .buttons .go-up, .buttons .go-close, .buttons .go-down { flex: 1 1 auto; min-width: 0; padding-inline: 12px; white-space: nowrap; } }
+@media (max-width: 860px) {
+  /* One column in the order it is used: what to do, the chart, the odds, then the buttons. */
+  .game { gap: 0; } .game > div { display: contents; }
+  #game-title { order: 1; } #game-text { order: 2; } #game-chart { order: 3; margin-top: 16px; } #game-odds { order: 4; }
+  #game-result { order: 5; } .game .buttons { order: 6; } .game .scores { order: 7; }
+  #game-odds h3 { margin-top: 18px; }
+}
+@media (max-width: 520px) {
+  main { gap: 24px; }
+  h1 { font-size: 1.750rem; } .lead { font-size: 1rem; margin-top: 10px; }
+  .ask { grid-template-columns: minmax(0, 1fr) 120px; gap: 10px; margin-top: 18px; }
+  .problem { margin: 4px 0; min-height: 0; } .problem:empty { display: none; }
+  .intro .chips { flex-wrap: nowrap; overflow-x: auto; margin: 2px -20px -4px; padding: 10px 20px 16px; scrollbar-width: none; } .chips button { flex: none; }
+}
+@media (max-width: 520px) { header { padding-left: 14px; margin-bottom: 18px; } .card { padding: 20px; border-radius: 26px; } }
+/* The theme button shows what you would switch to: a sun in the dark, a moon in the light. */
+.icon { display: grid; place-items: center; width: 44px; min-height: 44px; padding: 0; }
+.icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.icon .sun, :root[data-theme='dark'] .icon .moon { display: none; } :root[data-theme='dark'] .icon .sun { display: block; }
+/* On a phone the three guesses, and the three time choices, each stay on one row. */
+@media (max-width: 520px) {
+  .chips { gap: 10px; } .card .chips button { padding-inline: 12px; }
+  .buttons { flex-wrap: nowrap; gap: 8px; } .buttons .go-up, .buttons .go-close, .buttons .go-down { font-size: .9375rem; padding-inline: 6px; }
+}
+/* The game on its own, for a small frame on another page. See nasdock/sample.py. */
+.in-card :is(header, footer, #message, .intro, main > .card:not(.game), #game-likely) { display: none; }
+.in-card main { width: 100%; min-height: 100vh; }
+.in-card .game { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 22px 24px; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.in-card .game::after { display: none; }
+.in-card .game > div { display: contents; }
+.in-card #game-title { order: 1; } .in-card #game-text { order: 2; margin-top: 6px; font-size: .9375rem; color: var(--muted); }
+.in-card #game-chart { order: 3; flex: 1 1 150px; min-height: 130px; height: auto; margin: 12px 0 8px; } .in-card #game-odds { order: 4; }
+.in-card #game-result { order: 5; min-height: 4.800em; margin-top: 4px; font-size: .9375rem; }
+.in-card .buttons { order: 6; margin-top: 8px; } .in-card .scores { order: 7; margin-top: 16px; }
+.in-card .odds { margin: 6px 0; } .in-card .odds li { padding: 3px 0; }
+.in-card .scores dd { font-size: 1.125rem; line-height: 1.3; }
+@media (max-width: 520px) {
+  .in-card .game { padding: 16px; } .in-card #game-chart { flex-basis: 110px; min-height: 110px; }
+  .in-card .odds { font-size: .875rem; } .in-card .odds em { font-size: .75rem; padding: 1px 8px; margin-left: 2px; }
+  .in-card #game-result { min-height: 8em; font-size: .875rem; } .in-card .scores { margin-top: 12px; }
+}

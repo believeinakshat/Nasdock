@@ -1,0 +1,70 @@
+{
+  "horizon": 3,
+  "share": 0.8,
+  "trained_to": "2022-12-31",
+  "chosen_to": "2024-12-31",
+  "training_examples": 19288,
+  "average_multiple": 2.113193477069836,
+  "average_score": 0.8057256593840236,
+  "chosen": {
+    "shape": "lstm",
+    "seed": 2,
+    "score": 0.784077174038025
+  },
+  "tried": [
+    {
+      "shape": "dense",
+      "seed": 1,
+      "epochs": 12,
+      "score": 0.7960726449356359
+    },
+    {
+      "shape": "dense",
+      "seed": 2,
+      "epochs": 17,
+      "score": 0.7933192756358756
+    },
+    {
+      "shape": "dense",
+      "seed": 3,
+      "epochs": 11,
+      "score": 0.7970350487994524
+    },
+    {
+      "shape": "convolution",
+      "seed": 1,
+      "epochs": 7,
+      "score": 0.7895838253570077
+    },
+    {
+      "shape": "convolution",
+      "seed": 2,
+      "epochs": 11,
+      "score": 0.789392424856638
+    },
+    {
+      "shape": "convolution",
+      "seed": 3,
+      "epochs": 13,
+      "score": 0.7930315954475584
+    },
+    {
+      "shape": "lstm",
+      "seed": 1,
+      "epochs": 10,
+      "score": 0.7869181546876528
+    },
+    {
+      "shape": "lstm",
+      "seed": 2,
+      "epochs": 17,
+      "score": 0.784077174038025
+    },
+    {
+      "shape": "lstm",
+      "seed": 3,
+      "epochs": 10,
+      "score": 0.7868822345417033
+    }
+  ]
+}
