@@ -1,9 +1,10 @@
-"""Write a small copy of the game that uses invented companies, so it can be shown on a public page.
+"""Write a copy of the whole page that uses invented companies, so it can be shown on a public website.
 
 The prices are simulated, so no provider's data is passed on. The ranges and chances come from the real model.
-Run `python -m nasdock.sample ../Portfolio/public/nasdock` to update the card on the portfolio.
+Run `python -m nasdock.sample ../Portfolio/public/nasdock` to update the portfolio. index.html?card is the game alone.
 """
 import argparse
+import html
 import json
 from pathlib import Path
 
@@ -16,6 +17,8 @@ from nasdock.evaluate import RESULTS_PATH
 from nasdock.export import export
 from nasdock.model import HORIZON, load_model
 
+HOME_MARK = "<!-- home -->"
+REAL, INVENTED = "Pick one of 100 well-known US stocks and see", "Pick a made-up company and see"
 SEED, FIRST, LAST = 7, "2023-06-01", "2026-12-24"
 # Each invented company and the size of its normal daily move.
 COMPANIES = {
@@ -45,18 +48,33 @@ def sample() -> dict[str, str]:
     results |= {"sources": dict.fromkeys(codes, "network"), "usual_move": usual.to_dict(),
                 "stocks": dict.fromkeys(codes, {"inside": None})}
     files = build(prices, results, load_model(), listed=listed)
-    files["data.json"] = json.dumps({**json.loads(files["data.json"]), "sample": True}, separators=(",", ":"))
+    data = json.loads(files["data.json"])
+    for code in codes:
+        data["stocks"][code]["inside"] = inside(json.loads(files[f"record/{code}.json"]))
+    files["data.json"] = json.dumps({**data, "sample": True}, separators=(",", ":"))
     return files
+
+
+def inside(record: dict) -> float:
+    """How often the simulated price ended inside its range."""
+    held = [down <= moved <= up for up, down, moved in zip(record["up"], record["down"], record["moved"])]
+    return round(sum(held) / len(held), 4)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("folder", type=Path, help="where to write the card")
-    folder = parser.parse_args().folder
+    parser.add_argument("folder", type=Path, help="where to write the copy")
+    parser.add_argument("--home", default="/#project-nasdock", help="where the 'Back to portfolio' link goes")
+    args = parser.parse_args()
+    folder = args.folder
     count = export(folder, sample())
     page = folder / "index.html"
-    # This class shows the game alone, so nobody can mistake the invented companies for a real forecast.
-    page.write_text(page.read_text(encoding="utf-8").replace('<html lang="en">', '<html lang="en" class="in-card">'), encoding="utf-8", newline="\n")
+    text = page.read_text(encoding="utf-8")
+    for old, new in ((HOME_MARK, f'<p class="home"><a href="{html.escape(args.home)}">Back to portfolio</a></p>'), (REAL, INVENTED)):
+        if old not in text:
+            raise ValueError(f"index.html no longer contains: {old}")
+        text = text.replace(old, new, 1)
+    page.write_text(text, encoding="utf-8", newline="\n")
     print(f"Wrote {count} files to {folder}")
 
 

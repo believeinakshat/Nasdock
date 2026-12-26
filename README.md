@@ -84,7 +84,7 @@ The final dates for the first eight stocks had been used before, to score an ear
 | `nasdock/evaluate.py` | The final test |
 | `nasdock/app.py`, `nasdock/web/` | The page |
 | `nasdock/export.py` | A copy of the page for a website |
-| `nasdock/sample.py` | A small copy of the game with invented companies and simulated prices, safe to show publicly |
+| `nasdock/sample.py` | A copy of the page with invented companies and simulated prices, for the portfolio |
 | `models/`, `reports/` | The trained network and its scores |
 | `research/` | The original notebook, unchanged |
 | `tests/` | Quick tests |
