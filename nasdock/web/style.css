@@ -202,6 +202,18 @@ input[aria-invalid='true'] { border-color: var(--fall); }
   .in-card .odds { font-size: .875rem; } .in-card .odds em { font-size: .75rem; padding: 1px 8px; margin-left: 2px; }
   .in-card #game-result { min-height: 8em; font-size: .875rem; } .in-card .scores { margin-top: 12px; }
 }
+/* In a short frame, the answer takes the place of the question so that nothing needs scrolling. */
+@media (max-width: 860px) and (max-height: 690px) {
+  .in-card .game { padding: 12px 16px; } .in-card #game-chart { flex-basis: 60px; min-height: 60px; margin: 6px 0 4px; }
+  .in-card .game:has(#again:not([hidden])) #game-text { display: none; }
+  .in-card #game-result { min-height: 0; margin-top: 2px; } .in-card .scores { margin-top: 8px; }
+}
+@media (max-width: 860px) and (max-height: 500px) {
+  .in-card .game { padding-block: 10px; } .in-card .game:has(#again:not([hidden])) #game-title { display: none; } .in-card #game-chart { flex-basis: 52px; min-height: 52px; }
+  .in-card #game-title { font-size: 1.125rem; } .in-card #game-text { margin-top: 2px; font-size: .8125rem; line-height: 1.4; }
+  .in-card .odds { margin: 4px 0; } .in-card .odds li { padding: 1px 0; font-size: .8125rem; white-space: nowrap; } .in-card .odds em { font-size: .6875rem; padding: 0 6px; margin-left: 0; }
+  .in-card .scores > div { display: flex; white-space: nowrap; align-items: baseline; gap: 6px; } .in-card .watermark { display: none; }
+}
 /* The notice and the way back, on the copy with invented companies */
 #message.sample { padding: 12px 20px; border-radius: 18px; background: var(--band); border: 1px solid #2ec4b6; font-weight: 500; margin-bottom: 26px; max-width: none; }
 .home { width: min(1160px, 100% - 40px); max-width: none; margin: -8px auto 10px; } .home a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
