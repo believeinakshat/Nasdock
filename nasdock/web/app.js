@@ -74,7 +74,7 @@
       return li;
     }));
     if (!matches.length) {
-      const none = element('li', data.sample ? `No "${text.trim()}" here. This sample has ${Object.keys(data.stocks).length} made-up companies.` : `No "${text.trim()}" here yet. Nasdock covers ${Object.keys(data.stocks).length} big US stocks.`, 'none');
+      const none = element('li', data.sample ? `No "${text.trim()}" here. This sample has ${Object.keys(data.stocks).length} made-up companies.` : `No "${text.trim()}" here yet. NasDock covers ${Object.keys(data.stocks).length} big US stocks.`, 'none');
       none.setAttribute('role', 'option');
       none.setAttribute('aria-disabled', 'true');
       $('matches').append(none);
@@ -127,7 +127,7 @@
     $('typical').textContent = `Right now a normal three-day move is about ${percent(typical)}, up or down. Over the long run it's ${percent(usual)}.`;
     $('compared').textContent = `Its range is wider than ${calmer} of the other ${others.length - 1} stocks here. Wider means riskier.`;
     NasdockOdds.way($('way-odds'), odds, data.results.outcomes.close);
-    $('way-text').textContent = `${odds[0] > odds[2] ? "Don't read much into up beating down. Prices have just gone up more often over the years. " : ''}Nasdock can't tell which way this one will go.`;
+    $('way-text').textContent = `${odds[0] > odds[2] ? "Don't read much into up beating down. Prices have just gone up more often over the years. " : ''}NasDock can't tell which way this one will go.`;
     showWorth();
   }
 
@@ -262,7 +262,7 @@
       if (!answer.ok) throw new Error(answer.status);
       data = await answer.json();
     } catch {
-      $('message').textContent = "Nasdock couldn't load its data. Check your connection, then reload the page.";
+      $('message').textContent = "NasDock couldn't load its data. Check your connection, then reload the page.";
       return;
     }
     if (document.documentElement.classList.contains('in-card')) return showCard();
