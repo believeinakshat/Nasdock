@@ -1,8 +1,8 @@
 <img src="docs/believe-in-akshat.svg" alt="Believe in Akshat" width="96">
 
-# Nasdock
+# NasDock
 
-**How far could a stock move in the next three trading days?** Pick one of 100 well-known US stocks and Nasdock shows how much its price will probably change, using a small neural network tested on dates and companies it had never seen.
+**How far could a stock move in the next three trading days?** Pick one of 100 well-known US stocks and NasDock shows how much its price will probably change, using a small neural network tested on dates and companies it had never seen.
 
 It doesn't say whether a price will go up or down. I tried that first, and the network did no better than assuming the price stays the same. How far a price could move is a little easier to predict.
 
