@@ -1,5 +1,5 @@
 /* Ten rounds: did the price rise, fall or stay close over the next three days? Every round is real, from the track
-   record. The rival, Nasdock, always picks the likeliest of the three for that stock on that day. */
+   record. The rival, NasDock, always picks the likeliest of the three for that stock on that day. */
 (() => {
   const ROUNDS = 10, SHOWN = 40;
   const $ = (id) => document.getElementById(id);
@@ -65,9 +65,9 @@
     $('them').textContent = them;
     const day = new Date(`${data.checked[i]}T12:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
     const right = guess === result, rival = theirs === result;
-    const both = right ? (rival ? 'Nasdock got it too.' : 'Nasdock missed it.') : rival ? 'Nasdock got that one.' : 'Nasdock missed it too.';
+    const both = right ? (rival ? 'NasDock got it too.' : 'NasDock missed it.') : rival ? 'NasDock got that one.' : 'NasDock missed it too.';
     let text = `${right ? 'Got it.' : 'Nope.'} ${name} ${percent(moved[i]) === '0.0%' ? 'hardly moved' : `went ${moved[i] >= 0 ? '▲ up' : '▼ down'} ${percent(moved[i])}`} ${data.sample ? 'over the next three trading days' : `in the three trading days after ${day}`}, so that counts as ${['up', 'staying close', 'down'][result]}. ${both}`;
-    if (round === ROUNDS) text += you > them ? ` You win, ${you} to ${them}. Lucky, or good? Play again and find out.` : you < them ? ` Nasdock wins, ${them} to ${you}. Rematch?` : ` ${you} each. Call it a draw.`;
+    if (round === ROUNDS) text += you > them ? ` You win, ${you} to ${them}. Lucky, or good? Play again and find out.` : you < them ? ` NasDock wins, ${them} to ${you}. Rematch?` : ` ${you} each. Call it a draw.`;
     $('game-result').textContent = text;
     buttons.forEach((b) => { b.hidden = true; });
     $('again').hidden = false;

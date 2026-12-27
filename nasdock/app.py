@@ -128,7 +128,7 @@ def main() -> None:
     Handler.data = Data()
     Handler.data.current()
     with ThreadingHTTPServer(("127.0.0.1", port), Handler) as server:
-        print(f"Nasdock: http://127.0.0.1:{port} (Ctrl+C to stop)", flush=True)
+        print(f"NasDock: http://127.0.0.1:{port} (Ctrl+C to stop)", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:
