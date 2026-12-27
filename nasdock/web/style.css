@@ -175,6 +175,7 @@ input[aria-invalid='true'] { border-color: var(--fall); }
   .intro .chips { flex-wrap: nowrap; overflow-x: auto; margin: 2px -20px -4px; padding: 10px 20px 16px; scrollbar-width: none; } .chips button { flex: none; }
 }
 @media (max-width: 520px) { header { padding-left: 14px; margin-bottom: 18px; } .card { padding: 20px; border-radius: 26px; } }
+.tools { display: flex; gap: 8px; } .tools a { border-radius: 50%; color: inherit; }
 /* The theme button shows what you would switch to: a sun in the dark, a moon in the light. */
 .icon { display: grid; place-items: center; width: 44px; min-height: 44px; padding: 0; }
 .icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
