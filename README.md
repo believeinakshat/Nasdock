@@ -8,6 +8,8 @@ It doesn't say whether a price will go up or down. I tried that first, and the n
 
 > Educational project, not investment advice.
 
+The idea, the steps, the colours and the tools: [how it was made](docs/how-it-was-made.md).
+
 ## Results
 
 49,400 checks on 100 stocks, 2 January 2025 to 24 December 2026. The aim is a range that holds the price 8 times out of 10.
