@@ -48,7 +48,6 @@ Clear glass that bends what's behind it. Green and red are saved for prices goin
 - **Prices:** yfinance
 - **Page and game:** HTML, CSS, JavaScript
 - **Tests:** pytest
-- **AI assistant:** Claude Code
 
 ## Skills it took
 
